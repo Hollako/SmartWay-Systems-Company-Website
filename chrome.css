@@ -314,6 +314,14 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
     border:1px solid #23324d;
     border-radius:12px;
     box-shadow:0 12px 28px rgba(0,0,0,.35);
+    animation:mobile-menu-open .3s ease-out both;
+  }
+  @keyframes mobile-menu-open{
+    from{opacity:0;clip-path:inset(0 0 100% 0)}
+    to{opacity:1;clip-path:inset(0)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    nav#nav.has-menu-toggle.menu-open .nav-links{animation:none}
   }
   nav#nav.menu-open .nav-links a{justify-content:flex-start;padding-inline:1rem;font-size:1rem}
   .menu-toggle{
