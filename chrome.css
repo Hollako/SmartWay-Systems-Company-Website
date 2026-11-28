@@ -17,6 +17,9 @@ nav.scrolled { background:rgba(5,8,16,.93); backdrop-filter:blur(24px); box-shad
 body.ar .nav-links a::after { transform-origin:right; }
 .nav-links a:hover { color:var(--text); }
 .nav-links a:hover::after { transform:scaleX(1); }
+@media(width > 950px){
+  nav#nav .nav-links a{font-size:1.05rem}
+}
 .nav-right { display:flex; align-items:center; gap:1rem; }
 .lang-btn { background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--muted); padding:.38rem .85rem; border-radius:7px; cursor:pointer; font-size:.82rem; font-weight:600; font-family:inherit; transition:all .2s; }
 .lang-btn:hover { background:rgba(255,255,255,.09); color:var(--text); }
