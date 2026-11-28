@@ -1,4 +1,11 @@
 (() => {
+  const url = new URL(window.location.href);
+  if ((url.protocol === 'https:' || url.protocol === 'http:') && url.pathname.endsWith('/index.html')) {
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    if (url.hash === '#hero') url.hash = '';
+    window.history.replaceState(window.history.state, '', url.href);
+  }
+
   const header = document.getElementById('nav');
   if (!header) return;
 
