@@ -290,10 +290,11 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
   #about .about-wrap,.solutions-wrap,.solutions-heading,#contact .contact-wrap{
     padding-inline:1.125rem;
   }
-  html[lang="en"] :is(#about,#contact,.solutions-heading) .sec-title{
+  html[lang] :is(#about,#contact,.solutions-heading) .sec-title{
     font-size:clamp(1.65rem,6.8vw,2.15rem);
+    max-width:none;
     white-space:normal;
-    text-wrap:balance;
+    text-wrap:wrap;
   }
   .intro h1{font-size:clamp(1.65rem,7vw,2.15rem);max-width:none}
   .category-page .intro{padding-block-start:1.5rem}
