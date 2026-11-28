@@ -34,7 +34,7 @@ nav#nav{
   background:transparent;
   box-shadow:none;
   gap:1rem;
-  font-family:var(--font-en);
+  font-family:"Segoe UI",Tahoma,sans-serif;
   font-size:1rem;
   font-weight:400;
   line-height:normal;
@@ -44,7 +44,6 @@ nav#nav.scrolled{
   background:rgba(5,8,16,.93);
   box-shadow:0 1px 0 var(--border);
 }
-html[dir="rtl"] nav#nav{font-family:var(--font-ar)}
 nav#nav .lang-btn{text-decoration:none}
 .nav-logo img{width:auto;height:42px;object-fit:contain}
 nav#nav .nav-links{display:flex;padding:0;margin:0;gap:clamp(.7rem,2.4vw,2.5rem)}
@@ -317,6 +316,7 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
     border:1px solid #23324d;
     border-radius:12px;
     box-shadow:0 12px 28px rgba(0,0,0,.35);
+    animation:mobile-menu-panel-in .24s ease-out both;
   }
   nav#nav.menu-open .nav-links li{
     --menu-entry-offset:-14px;
@@ -326,11 +326,16 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
   nav#nav.menu-open .nav-links li:nth-child(2){animation-delay:.08s}
   nav#nav.menu-open .nav-links li:nth-child(3){animation-delay:.16s}
   nav#nav.menu-open .nav-links li:nth-child(4){animation-delay:.24s}
+  @keyframes mobile-menu-panel-in{
+    from{opacity:0;transform:translateY(-6px)}
+    to{opacity:1;transform:translateY(0)}
+  }
   @keyframes mobile-menu-link-in{
     from{opacity:0;transform:translateX(var(--menu-entry-offset))}
     to{opacity:1;transform:translateX(0)}
   }
   @media(prefers-reduced-motion:reduce){
+    nav#nav.has-menu-toggle.menu-open .nav-links{animation:none}
     nav#nav.menu-open .nav-links li{animation:none}
   }
   nav#nav.menu-open .nav-links a{justify-content:flex-start;padding-inline:1rem;font-size:1rem}
