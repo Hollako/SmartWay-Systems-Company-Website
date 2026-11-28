@@ -31,7 +31,7 @@
     header.classList.toggle('menu-open', open);
   };
   setMenuOpen(false);
-  controls.append(menuButton);
+  header.prepend(menuButton);
   header.classList.add('has-menu-toggle');
 
   menuButton.addEventListener('click', () => {
