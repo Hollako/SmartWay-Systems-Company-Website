@@ -259,6 +259,7 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
 .page-particles{isolation:isolate}
 .page-particles .category-particles{z-index:-1}
 .page-particles :is(#about,#contact){background:transparent}
+.menu-toggle{display:none}
 
 @media(max-width:600px){
   nav#nav{gap:.2rem .5rem;padding:.45rem 1rem}
@@ -300,4 +301,42 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
   #contact .wa-card{padding:1.25rem}
   .brand-carousel-inner{width:calc(100% - 2.25rem)}
   footer{padding:.85rem 3.75rem}
+  nav#nav.has-menu-toggle{flex-wrap:nowrap}
+  nav#nav.has-menu-toggle .nav-links{display:none}
+  nav#nav.has-menu-toggle.menu-open .nav-links{
+    display:grid;
+    grid-template-columns:1fr;
+    position:absolute;
+    inset:100% 0 auto;
+    margin-inline:1rem;
+    padding:.5rem;
+    background:#080d18;
+    border:1px solid #23324d;
+    border-radius:12px;
+    box-shadow:0 12px 28px rgba(0,0,0,.35);
+  }
+  nav#nav.menu-open .nav-links a{justify-content:flex-start;padding-inline:1rem;font-size:1rem}
+  .menu-toggle{
+    display:grid;
+    place-items:center;
+    width:44px;
+    min-height:44px;
+    background:#10182a;
+    border:1px solid #23324d;
+    border-radius:8px;
+    color:var(--text);
+    font-size:1.2rem;
+    cursor:pointer;
+  }
+  .has-menu-toggle .nav-wa{display:none}
+  .inner-page:has(.has-menu-toggle){padding-top:60px}
+  #hero .hero-inner{padding-block:5rem 1.5rem}
+  #hero .chip{display:none}
+  body:not(.inner-page) :is(#about .about-wrap,.solutions-wrap,#contact .contact-wrap,.brand-carousel){
+    padding-block:1.5rem;
+  }
+  body:not(.inner-page) .sol-grid{gap:.7rem}
+  body:not(.inner-page) .sol-card{padding:1rem}
+  body:not(.inner-page) #about .about-vals,
+  body:not(.inner-page) #contact .wa-card{display:none}
 }

@@ -14,6 +14,44 @@
   };
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const links = header.querySelector('.nav-links');
+  const controls = header.querySelector('.nav-right');
+  if (!links || !controls) return;
+
+  const menuButton = document.createElement('button');
+  menuButton.type = 'button';
+  menuButton.className = 'menu-toggle';
+  menuButton.textContent = '☰';
+  menuButton.setAttribute('aria-label', document.documentElement.lang === 'ar' ? 'القائمة' : 'Menu');
+  links.id = 'primary-menu';
+  menuButton.setAttribute('aria-controls', links.id);
+  const setMenuOpen = open => {
+    menuButton.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+  };
+  setMenuOpen(false);
+  controls.append(menuButton);
+  header.classList.add('has-menu-toggle');
+
+  menuButton.addEventListener('click', () => {
+    const open = !header.classList.contains('menu-open');
+    setMenuOpen(open);
+    if (open) links.querySelector('a')?.focus();
+  });
+  links.addEventListener('click', event => {
+    if (event.target.closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.matchMedia('(max-width:600px)').addEventListener('change', () => setMenuOpen(false));
 })();
 
 (() => {
