@@ -259,3 +259,45 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
 .page-particles{isolation:isolate}
 .page-particles .category-particles{z-index:-1}
 .page-particles :is(#about,#contact){background:transparent}
+
+@media(max-width:600px){
+  nav#nav{gap:.2rem .5rem;padding:.45rem 1rem}
+  nav#nav .nav-links{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;
+  }
+  nav#nav .nav-links a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    text-align:center;
+    color:var(--text);
+  }
+  nav#nav .nav-right a{display:inline-flex;align-items:center;min-height:44px}
+  nav#nav .nav-logo img{height:36px}
+  .category-page:not(.listing-page) nav#nav.scrolled{background:#080d18}
+  .inner-page{padding-top:100px}
+  #hero .hero-inner{padding:7.25rem 1.125rem 2.25rem}
+  #hero h1.hero-h{font-size:clamp(1.8rem,8vw,2.75rem)}
+  #hero h1.hero-h .grad{white-space:normal;text-wrap:balance}
+  #hero .hero-btns{gap:.65rem}
+  #hero .hero-btns a{min-height:44px}
+  #about .about-wrap,.solutions-wrap,.solutions-heading,#contact .contact-wrap{
+    padding-inline:1.125rem;
+  }
+  html[lang="en"] :is(#about,#contact,.solutions-heading) .sec-title{
+    font-size:clamp(1.65rem,6.8vw,2.15rem);
+    white-space:normal;
+    text-wrap:balance;
+  }
+  .intro h1{font-size:clamp(1.65rem,7vw,2.15rem);max-width:none}
+  .category-page .intro{padding-block-start:1.5rem}
+  .service-section .split{gap:1.25rem}
+  .solutions-heading + .section .tiles{grid-template-columns:minmax(0,1fr)}
+  #contact-form :is(input,select,textarea){font-size:1rem!important}
+  #contact .wa-card{padding:1.25rem}
+  .brand-carousel-inner{width:calc(100% - 2.25rem)}
+  footer{padding:.85rem 3.75rem}
+}
