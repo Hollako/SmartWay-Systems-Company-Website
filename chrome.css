@@ -13,10 +13,10 @@ nav.scrolled { background:rgba(5,8,16,.93); backdrop-filter:blur(24px); box-shad
 .nav-brand .sub { font-size:.62rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
 .nav-links { display:flex; gap:2.5rem; list-style:none; }
 .nav-links a { text-decoration:none; color:var(--muted); font-size:.88rem; font-weight:500; position:relative; transition:color .2s; }
-.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:linear-gradient(90deg,var(--green),var(--blue)); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
-body.ar .nav-links a::after { transform-origin:right; }
-.nav-links a:hover { color:var(--text); }
-.nav-links a:hover::after { transform:scaleX(1); }
+:is(.nav-links,.listing-tabs) a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:linear-gradient(90deg,var(--green),var(--blue)); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
+html[dir="rtl"] :is(.nav-links,.listing-tabs) a::after { transform-origin:right; }
+:is(.nav-links,.listing-tabs) a:is(:hover,:focus-visible) { color:var(--text); }
+:is(.nav-links,.listing-tabs) a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
 @media(width > 950px){
   nav#nav .nav-links a{font-size:1.05rem}
 }
@@ -284,8 +284,7 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
 .listing-tabs{position:static;display:flex;direction:ltr;justify-content:flex-start;gap:1.25rem;padding:0}
 html[dir="rtl"] .listing-tabs{justify-content:flex-end}
 .listing-tabs [aria-current="page"]{color:var(--cyan)}
-.listing-tabs a{color:var(--muted);text-decoration:underline;text-underline-offset:.25em}
-.listing-tabs a:hover,.listing-tabs a:focus-visible{color:var(--cyan)}
+.listing-tabs a{position:relative;color:var(--muted);text-decoration:none;transition:color .2s}
 
 .why-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; margin-top:3.5rem; }
 .why-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.75rem; transition:transform .25s, border-color .25s; }
