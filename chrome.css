@@ -13,10 +13,10 @@ nav.scrolled { background:rgba(5,8,16,.93); backdrop-filter:blur(24px); box-shad
 .nav-brand .sub { font-size:.62rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
 .nav-links { display:flex; gap:2.5rem; list-style:none; }
 .nav-links a { text-decoration:none; color:var(--muted); font-size:.88rem; font-weight:500; position:relative; transition:color .2s; }
-:is(.nav-links,.listing-tabs) a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:linear-gradient(90deg,var(--green),var(--blue)); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
-html[dir="rtl"] :is(.nav-links,.listing-tabs) a::after { transform-origin:right; }
-:is(.nav-links,.listing-tabs) a:is(:hover,:focus-visible) { color:var(--text); }
-:is(.nav-links,.listing-tabs) a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+:is(.nav-links a,.listing-tabs a,.sector-copy a.textlink)::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:linear-gradient(90deg,var(--green),var(--blue)); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
+html[dir="rtl"] :is(.nav-links a,.listing-tabs a,.sector-copy a.textlink)::after { transform-origin:right; }
+:is(.nav-links a,.listing-tabs a,.sector-copy a.textlink):is(:hover,:focus-visible) { color:var(--text); }
+:is(.nav-links a,.listing-tabs a,.sector-copy a.textlink):is(:hover,:focus-visible)::after { transform:scaleX(1); }
 @media(width > 950px){
   nav#nav .nav-links a{font-size:1.05rem}
 }
@@ -193,6 +193,7 @@ h1.hero-h .grad{line-height:1.18;padding-block-end:.13em}
 .sector-copy{padding:clamp(1.2rem,3vw,2.3rem)}
 .sector-copy h2{font-size:clamp(1.55rem,3vw,2.35rem);margin-bottom:.6rem}
 .sector-copy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:1.2rem 0 0}
+.sector-copy a.textlink{display:inline-block;position:relative;text-decoration:none;transition:color .2s}
 .sector-copy li p{margin:.15rem 0 0;color:var(--muted)}
 @media(max-width:760px){.sector-profile,.sector-copy ul{grid-template-columns:1fr}.sector-profile>img{min-height:0;height:185px}}
 
