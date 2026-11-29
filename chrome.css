@@ -195,7 +195,6 @@ h1.hero-h .grad{line-height:1.18;padding-block-end:.13em}
 .sector-copy ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:1.2rem 0 0}
 .sector-copy a.textlink{display:inline-block;position:relative;text-decoration:none;transition:color .2s}
 .sector-copy li p{margin:.15rem 0 0;color:var(--muted)}
-#grms{scroll-margin-block-start:8rem}
 @media(max-width:760px){.sector-profile,.sector-copy ul{grid-template-columns:1fr}.sector-profile>img{min-height:0;height:185px}}
 
 .brand-logo img[src$="/qsc.png"]{object-view-box:inset(26% 1% 31% 1%)}
