@@ -281,7 +281,9 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
 .solutions-heading{padding-block-end:.75rem}
 .solutions-heading + .section{padding-block-start:clamp(.75rem,1.5vw,1.5rem)}
 .listing-page .intro h1.sectors-title{font-size:clamp(1.5rem,2.7vw,2.5rem)}
-.listing-crosslink{margin-block-start:1rem}
+.listing-tabs{position:static;display:flex;justify-content:flex-start;gap:1.25rem;padding:0}
+.listing-tabs a{color:var(--muted);text-decoration:underline;text-underline-offset:.25em}
+.listing-tabs a:hover,.listing-tabs a:focus-visible{color:var(--cyan)}
 
 .why-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; margin-top:3.5rem; }
 .why-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.75rem; transition:transform .25s, border-color .25s; }
