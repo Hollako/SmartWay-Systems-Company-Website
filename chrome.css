@@ -66,6 +66,16 @@ footer{padding:.65rem 4.75rem}
 .about-wrap,.contact-wrap,.why-wrap,.solutions-wrap{padding-block:clamp(2.3rem,5vw,4rem)}
 .about-wrap,.contact-wrap{gap:clamp(1.5rem,4vw,3.25rem)}
 .solutions-wrap{max-width:1200px;margin-inline:auto;padding-inline:3.5rem}
+.solutions-wrap .detail-links a{
+  font:inherit;
+  font-size:1.05rem;
+  font-weight:600;
+  text-decoration:none;
+}
+.solutions-wrap .detail-links a:hover,.solutions-wrap .detail-links a:focus-visible{
+  text-decoration:underline;
+  text-underline-offset:.2em;
+}
 .sol-head{margin-bottom:1.5rem}
 .about-card:has(.stats-grid:empty){display:none}
 @media(max-width:950px){
