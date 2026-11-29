@@ -1,5 +1,13 @@
 (() => {
   const url = new URL(window.location.href);
+  if (url.protocol === 'file:') {
+    const siteRoot = new URL('./', document.currentScript.src);
+    for (const link of document.querySelectorAll('a[href^="/"]:not([href^="//"])')) {
+      const target = new URL(link.getAttribute('href').slice(1), siteRoot);
+      if (target.pathname.endsWith('/')) target.pathname += 'index.html';
+      link.href = target.href;
+    }
+  }
   if ((url.protocol === 'https:' || url.protocol === 'http:') && url.pathname.endsWith('/index.html')) {
     url.pathname = url.pathname.slice(0, -'index.html'.length);
     if (url.hash === '#hero') url.hash = '';
