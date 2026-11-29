@@ -279,7 +279,7 @@ html[lang="en"] #contact .sec-title{
 html[lang="en"] :is(#about .about-wrap,.solutions-heading){container-type:inline-size}
 html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4.25cqi);white-space:nowrap}
 .solutions-heading{color:var(--text)}
-.solutions-heading{padding-block-end:.75rem}
+.solutions-heading{padding-block:clamp(1.65rem,3.5vw,3rem) .75rem}
 .solutions-heading + .section{padding-block-start:clamp(.75rem,1.5vw,1.5rem)}
 .listing-page .solutions-heading h1.sectors-title{font-size:clamp(1.5rem,2.7vw,2.5rem)}
 .listing-tabs{position:static;display:flex;direction:ltr;justify-content:flex-start;gap:1.25rem;padding:0}
