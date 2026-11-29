@@ -280,8 +280,10 @@ html[lang="en"] :is(#about,.solutions-heading) .sec-title{font-size:min(2.9rem,4
 .solutions-heading{color:var(--text)}
 .solutions-heading{padding-block-end:.75rem}
 .solutions-heading + .section{padding-block-start:clamp(.75rem,1.5vw,1.5rem)}
-.listing-page .intro h1.sectors-title{font-size:clamp(1.5rem,2.7vw,2.5rem)}
-.listing-tabs{position:static;display:flex;justify-content:flex-start;gap:1.25rem;padding:0}
+.listing-page .solutions-heading h1.sectors-title{font-size:clamp(1.5rem,2.7vw,2.5rem)}
+.listing-tabs{position:static;display:flex;direction:ltr;justify-content:flex-start;gap:1.25rem;padding:0}
+html[dir="rtl"] .listing-tabs{justify-content:flex-end}
+.listing-tabs [aria-current="page"]{color:var(--cyan)}
 .listing-tabs a{color:var(--muted);text-decoration:underline;text-underline-offset:.25em}
 .listing-tabs a:hover,.listing-tabs a:focus-visible{color:var(--cyan)}
 
